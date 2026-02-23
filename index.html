@@ -1,144 +1,239 @@
- (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
-diff --git a/index.html b/index.html
-new file mode 100644
-index 0000000000000000000000000000000000000000..e61f2239c78ee79f9ed3a313f2f07a6e47a5176b
---- /dev/null
-+++ b/index.html
-@@ -0,0 +1,134 @@
-+<!doctype html>
-+<html lang="pl">
-+  <head>
-+    <meta charset="UTF-8" />
-+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-+    <title>Szukam osoby do Dream Teamu</title>
-+    <style>
-+      :root {
-+        color-scheme: light;
-+        --bg: #0f172a;
-+        --card: #111827;
-+        --accent: #22d3ee;
-+        --text: #e5e7eb;
-+        --muted: #94a3b8;
-+      }
-+
-+      * {
-+        box-sizing: border-box;
-+      }
-+
-+      body {
-+        margin: 0;
-+        min-height: 100vh;
-+        display: grid;
-+        place-items: center;
-+        padding: 2rem;
-+        font-family: "Inter", "Segoe UI", Roboto, sans-serif;
-+        background: radial-gradient(circle at top, #1e293b, var(--bg));
-+        color: var(--text);
-+      }
-+
-+      .card {
-+        width: min(760px, 100%);
-+        background: linear-gradient(145deg, #1f2937, var(--card));
-+        border: 1px solid #334155;
-+        border-radius: 18px;
-+        padding: clamp(1.5rem, 4vw, 3rem);
-+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.45);
-+      }
-+
-+      .badge {
-+        display: inline-flex;
-+        align-items: center;
-+        gap: 0.5rem;
-+        padding: 0.45rem 0.8rem;
-+        border-radius: 999px;
-+        background: rgba(34, 211, 238, 0.14);
-+        border: 1px solid rgba(34, 211, 238, 0.45);
-+        color: #67e8f9;
-+        font-size: 0.9rem;
-+      }
-+
-+      h1 {
-+        margin: 1.2rem 0 0.8rem;
-+        font-size: clamp(2rem, 5vw, 3rem);
-+        line-height: 1.1;
-+      }
-+
-+      .lead {
-+        color: var(--muted);
-+        font-size: 1.05rem;
-+        line-height: 1.7;
-+        margin-bottom: 1.6rem;
-+      }
-+
-+      .list {
-+        list-style: none;
-+        padding: 0;
-+        margin: 0 0 2rem;
-+        display: grid;
-+        gap: 0.9rem;
-+      }
-+
-+      .list li {
-+        background: rgba(148, 163, 184, 0.1);
-+        border: 1px solid rgba(148, 163, 184, 0.2);
-+        border-radius: 10px;
-+        padding: 0.9rem 1rem;
-+      }
-+
-+      .cta {
-+        display: flex;
-+        flex-wrap: wrap;
-+        gap: 0.9rem;
-+        align-items: center;
-+      }
-+
-+      .button {
-+        display: inline-flex;
-+        align-items: center;
-+        justify-content: center;
-+        padding: 0.85rem 1.25rem;
-+        border-radius: 10px;
-+        border: 1px solid var(--accent);
-+        color: #083344;
-+        background: var(--accent);
-+        font-weight: 700;
-+        text-decoration: none;
-+      }
-+
-+      .contact {
-+        color: var(--muted);
-+      }
-+
-+      .contact a {
-+        color: #67e8f9;
-+      }
-+    </style>
-+  </head>
-+  <body>
-+    <main class="card">
-+      <span class="badge">🚀 Dream Team Poszukiwany</span>
-+      <h1>Szukam osoby do mojego Dream Teamu</h1>
-+      <p class="lead">
-+        Buduję ambitny projekt i szukam kogoś, kto chce działać na serio — z energią,
-+        pomysłami i nastawieniem na rozwój. Jeśli lubisz robić rzeczy, które mają sens,
-+        to możemy stworzyć coś naprawdę dużego.
-+      </p>
-+
-+      <ul class="list">
-+        <li>✅ Kogo szukam: osoby zaangażowanej i komunikatywnej.</li>
-+        <li>✅ Mile widziane: kreatywność, samodzielność i odpowiedzialność.</li>
-+        <li>✅ Cel: wspólnie zbudować Dream Team i rozwijać projekt krok po kroku.</li>
-+      </ul>
-+
-+      <div class="cta">
-+        <a class="button" href="mailto:dreamteam@example.com?subject=Chc%C4%99%20do%C5%82%C4%85czy%C4%87%20do%20Dream%20Teamu">Dołącz do Dream Teamu</a>
-+        <p class="contact">
-+          Lub napisz bezpośrednio: <a href="mailto:dreamteam@example.com">dreamteam@example.com</a>
-+        </p>
-+      </div>
-+    </main>
-+  </body>
-+</html>
- 
-EOF
-)
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Team Blog | Dołącz do projektu</title>
+    <style>
+      :root {
+        --bg: #f4f7ff;
+        --surface: #ffffff;
+        --surface-soft: #eef2ff;
+        --text: #1f2937;
+        --muted: #5b6475;
+        --primary: #4f46e5;
+        --accent: #f97316;
+        --shadow: 0 18px 40px rgba(79, 70, 229, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 10% 0%, #dbe4ff 0, transparent 35%), var(--bg);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: min(1100px, 92%);
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 1.2rem 0;
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(10px);
+        background: rgba(244, 247, 255, 0.82);
+        border-bottom: 1px solid rgba(79, 70, 229, 0.12);
+        z-index: 10;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .8rem;
+      }
+
+      .logo { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+        margin-left: 1rem;
+        font-weight: 600;
+      }
+
+      nav a:hover { color: var(--primary); }
+
+      .hero {
+        margin: 3rem 0 2.5rem;
+        display: grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 1.4rem;
+      }
+
+      .hero-main, .hero-side, .card {
+        background: var(--surface);
+        border-radius: 22px;
+        padding: clamp(1.2rem, 2vw, 2rem);
+        box-shadow: var(--shadow);
+      }
+
+      .badge {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #3730a3;
+        padding: .35rem .7rem;
+        border-radius: 999px;
+        font-size: .85rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: .8rem 0;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.1;
+      }
+
+      .lead { color: var(--muted); font-size: 1.1rem; }
+
+      .cta {
+        display: inline-flex;
+        margin-top: 1rem;
+        text-decoration: none;
+        background: linear-gradient(90deg, var(--primary), #7c3aed);
+        color: white;
+        padding: .85rem 1.2rem;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+
+      .hero-side ul {
+        margin: .7rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: .6rem;
+      }
+
+      .hero-side li {
+        background: var(--surface-soft);
+        border-radius: 12px;
+        padding: .65rem .75rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card h3 { margin-top: .3rem; }
+      .muted { color: var(--muted); }
+
+      .section-title {
+        margin: 3rem 0 1rem;
+        font-size: 1.7rem;
+      }
+
+      .timeline {
+        display: grid;
+        gap: .8rem;
+      }
+
+      .timeline-item {
+        background: var(--surface);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 12px 12px 0;
+        padding: .9rem 1rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+        background: #111827;
+        color: #e5e7eb;
+        padding: 2rem 0;
+      }
+
+      .footer-card {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 16px;
+        padding: 1rem;
+      }
+
+      .footer-card a { color: #a5b4fc; font-weight: 700; }
+
+      @media (max-width: 900px) {
+        .hero, .grid { grid-template-columns: 1fr; }
+        nav a { margin-left: .55rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container topbar">
+        <div class="logo">⚡ Dream Team Journal</div>
+        <nav>
+          <a href="#o-projekcie">O projekcie</a>
+          <a href="#kogo-szukam">Kogo szukam</a>
+          <a href="#etapy">Etapy</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" id="o-projekcie">
+        <article class="hero-main">
+          <span class="badge">Nowy wpis • Rekrutacja otwarta</span>
+          <h1>Szukam ludzi do Dream Teamu 🚀</h1>
+          <p class="lead">
+            Tworzę jakościowy projekt typu blog + marka osobista. Szukam osób, które chcą
+            budować coś większego: estetycznie, strategicznie i z charakterem. Jeśli jarają Cię
+            social media, content, design lub organizacja — to może być miejsce dla Ciebie.
+          </p>
+          <a class="cta" href="#kontakt">Chcę dołączyć</a>
+        </article>
+
+        <aside class="hero-side">
+          <h3>Dlaczego warto?</h3>
+          <ul>
+            <li>✨ Realny wpływ na rozwój projektu</li>
+            <li>🎯 Jasna wizja i konkretne cele</li>
+            <li>🤝 Współpraca oparta na szacunku i komunikacji</li>
+            <li>📈 Rozwój kompetencji + portfolio</li>
+          </ul>
+        </aside>
+      </section>
+
+      <h2 class="section-title" id="kogo-szukam">Sektory / podstrony projektu</h2>
+      <section class="grid">
+        <article class="card">
+          <h3>Content & Blog</h3>
+          <p class="muted">Tworzenie wpisów, research trendów, planowanie tematów i storytelling.</p>
+        </article>
+        <article class="card">
+          <h3>Design & UI</h3>
+          <p class="muted">Spójna estetyka, dopracowane detale, grafiki i identyfikacja wizualna.</p>
+        </article>
+        <article class="card">
+          <h3>Growth & Social</h3>
+          <p class="muted">Budowanie społeczności, dystrybucja treści, testowanie formatów.</p>
+        </article>
+      </section>
+
+      <h2 class="section-title" id="etapy">Plan działania</h2>
+      <section class="timeline">
+        <article class="timeline-item"><strong>Etap 1:</strong> onboarding, poznanie wizji i podział ról.</article>
+        <article class="timeline-item"><strong>Etap 2:</strong> sprint 30 dni — publikacje, design i pierwsze KPI.</article>
+        <article class="timeline-item"><strong>Etap 3:</strong> skalowanie działań, nowe podstrony i partnerstwa.</article>
+      </section>
+    </main>
+
+    <footer id="kontakt">
+      <div class="container footer-card">
+        <h3>Dołącz do Dream Teamu</h3>
+        <p>Wyślij krótką wiadomość o sobie i tym, w czym chcesz działać.</p>
+        <p>Napisz: <a href="mailto:dreamteam@example.com">dreamteam@example.com</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
